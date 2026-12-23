@@ -1,5 +1,5 @@
 
-const BASE_URL = 'http://localhost:8086/api/auth';
+const BASE_URL = 'https://YOUR-RENDER-BACKEND-URL.onrender.com/api/auth';
 
 const handleResponse = async (response, defaultMessage) => {
   const text = await response.text();
