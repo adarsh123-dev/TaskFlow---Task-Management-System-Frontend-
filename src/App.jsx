@@ -272,6 +272,7 @@ function App() {
       subtitle={`Welcome, ${user.name}`}
       onSearch={setSearchQuery}
       onCreateTask={handleCreateTask}
+      user={user}
     >
       {error && (
         <div className="error-message">

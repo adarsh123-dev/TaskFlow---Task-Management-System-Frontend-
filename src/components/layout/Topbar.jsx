@@ -1,6 +1,7 @@
 
-import { Search, Bell, Plus } from 'lucide-react'
-import '../../styles/Topbar.css'
+import { Search, Bell, Plus } from 'lucide-react';
+
+import '../../styles/Topbar.css';
 
 function Topbar({ title, subtitle, onSearch, onCreateTask }) {
   return (
@@ -11,8 +12,10 @@ function Topbar({ title, subtitle, onSearch, onCreateTask }) {
       </div>
 
       <div className="topbar-actions">
+        {/* Search */}
         <div className="topbar-search">
-          <Search size={18} />
+          <Search size={18} aria-hidden="true" />
+
           <input
             type="search"
             placeholder="Search tasks..."
@@ -21,26 +24,29 @@ function Topbar({ title, subtitle, onSearch, onCreateTask }) {
           />
         </div>
 
+        {/* Notifications */}
         <button
           type="button"
           className="topbar-notification"
           aria-label="Notifications"
+          title="Notifications coming soon"
           disabled
         >
           <Bell size={20} />
         </button>
 
+        {/* Create task */}
         <button
           type="button"
           className="topbar-create"
           onClick={onCreateTask}
         >
           <Plus size={19} />
-          New Task
+          <span>New Task</span>
         </button>
       </div>
     </header>
-  )
+  );
 }
 
-export default Topbar
+export default Topbar;

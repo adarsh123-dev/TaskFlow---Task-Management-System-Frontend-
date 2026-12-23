@@ -1,7 +1,8 @@
 
-import Sidebar from './Sidebar'
-import Topbar from './Topbar'
-import '../../styles/AppLayout.css'
+import Sidebar from './Sidebar';
+import Topbar from './Topbar';
+
+import '../../styles/AppLayout.css';
 
 function AppLayout({
   children,
@@ -10,16 +11,20 @@ function AppLayout({
   title,
   subtitle,
   onSearch,
-  onCreateTask
+  onCreateTask,
+  user
 }) {
   return (
     <div className="app-layout">
+
       <Sidebar
         activePage={activePage}
         onNavigate={onNavigate}
+        user={user}
       />
 
       <div className="main-content">
+
         <Topbar
           title={title}
           subtitle={subtitle}
@@ -30,9 +35,10 @@ function AppLayout({
         <main className="page-content">
           {children}
         </main>
+
       </div>
     </div>
-  )
+  );
 }
 
-export default AppLayout
+export default AppLayout;

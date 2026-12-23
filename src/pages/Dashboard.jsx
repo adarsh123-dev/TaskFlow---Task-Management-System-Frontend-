@@ -6,7 +6,8 @@ import {
   CheckCircle,
   Plus,
   AlertTriangle,
-  Flame
+  Flame,
+  CalendarDays
 } from 'lucide-react';
 
 import {
@@ -20,7 +21,7 @@ import {
 import '../styles/Dashboard.css';
 
 function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('en-CA');
 
   const total = tasks.length;
 
@@ -46,6 +47,22 @@ function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
       task.dueDate < today &&
       task.status !== 'COMPLETED'
   ).length;
+
+  const dueToday = tasks.filter(
+    (task) =>
+      task.dueDate === today &&
+      task.status !== 'COMPLETED'
+  ).length;
+
+  const upcoming = tasks
+    .filter(
+      (task) =>
+        task.dueDate &&
+        task.dueDate > today &&
+        task.status !== 'COMPLETED'
+    )
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+    .slice(0, 5);
 
   const progress = total
     ? Math.round((completed / total) * 100)
@@ -87,6 +104,12 @@ function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
       value: overdue,
       icon: AlertTriangle,
       color: '#dc2626'
+    },
+    {
+      label: 'Due Today',
+      value: dueToday,
+      icon: CalendarDays,
+      color: '#0891b2'
     }
   ];
 
@@ -96,6 +119,7 @@ function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
 
   return (
     <div className="dashboard-page">
+
       <div className="dashboard-heading">
         <div>
           <h2>Dashboard</h2>
@@ -111,6 +135,7 @@ function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
         </button>
       </div>
 
+      {/* Statistics */}
       <div className="dashboard-stats">
         {stats.map(({ label, value, icon: Icon, color }) => (
           <div className="stat-card" key={label}>
@@ -129,7 +154,9 @@ function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
         ))}
       </div>
 
+      {/* Charts and Progress */}
       <div className="dashboard-panels">
+
         <section className="dashboard-panel">
           <h3>Task Distribution</h3>
 
@@ -190,8 +217,63 @@ function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
             {completed} of {total} tasks completed
           </p>
         </section>
+
       </div>
 
+      {/* Tasks Due Today */}
+      <section className="dashboard-panel">
+        <h3>Tasks Due Today</h3>
+
+        {dueToday === 0 ? (
+          <p>No tasks due today. You're all caught up!</p>
+        ) : (
+          tasks
+            .filter(
+              (task) =>
+                task.dueDate === today &&
+                task.status !== 'COMPLETED'
+            )
+            .map((task) => (
+              <div className="recent-task" key={task.id}>
+                <div>
+                  <strong>{task.title}</strong>
+                  <p>{task.status.replaceAll('_', ' ')}</p>
+                </div>
+                <span>{task.priority}</span>
+              </div>
+            ))
+        )}
+      </section>
+
+      {/* Upcoming Tasks */}
+      <section className="dashboard-panel">
+        <div className="recent-heading">
+          <h3>Upcoming Tasks</h3>
+
+          <button onClick={() => onNavigate('tasks')}>
+            View All
+          </button>
+        </div>
+
+        {upcoming.length === 0 ? (
+          <p>No upcoming tasks.</p>
+        ) : (
+          upcoming.map((task) => (
+            <div className="recent-task" key={task.id}>
+              <div>
+                <strong>{task.title}</strong>
+                <p>Due: {task.dueDate}</p>
+              </div>
+
+              <span>
+                {task.status.replaceAll('_', ' ')}
+              </span>
+            </div>
+          ))
+        )}
+      </section>
+
+      {/* Recent Tasks */}
       <section className="dashboard-panel recent-tasks">
         <div className="recent-heading">
           <h3>Recent Tasks</h3>
@@ -201,23 +283,24 @@ function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
           </button>
         </div>
 
-        {tasks.length === 0 && (
+        {tasks.length === 0 ? (
           <p>No tasks found.</p>
-        )}
+        ) : (
+          tasks.slice(0, 5).map((task) => (
+            <div className="recent-task" key={task.id}>
+              <div>
+                <strong>{task.title}</strong>
+                <p>{task.dueDate || 'No due date'}</p>
+              </div>
 
-        {tasks.slice(0, 5).map((task) => (
-          <div className="recent-task" key={task.id}>
-            <div>
-              <strong>{task.title}</strong>
-              <p>{task.dueDate || 'No due date'}</p>
+              <span>
+                {task.status.replaceAll('_', ' ')}
+              </span>
             </div>
-
-            <span>
-              {task.status.replaceAll('_', ' ')}
-            </span>
-          </div>
-        ))}
+          ))
+        )}
       </section>
+
     </div>
   );
 }

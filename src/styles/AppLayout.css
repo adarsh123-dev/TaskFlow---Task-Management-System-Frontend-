@@ -1,40 +1,110 @@
 
+/* Main application layout */
 .app-layout {
   min-height: 100vh;
-  background: var(--background);
+  width: 100%;
+  background: #f7f8fc;
 }
 
+/* Main content area */
 .main-content {
   margin-left: 255px;
   min-height: 100vh;
+  width: calc(100% - 255px);
+  display: flex;
+  flex-direction: column;
 }
 
+/* Page content */
 .page-content {
-  padding: 30px;
+  width: 100%;
   max-width: 1600px;
   margin: 0 auto;
+  padding: 32px 36px 45px;
+  flex: 1;
+  animation: pageFadeIn 0.3s ease;
 }
 
-@media (max-width: 1200px) {
-  .page-content {
-    padding: 24px;
+/* Page transition */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+/* Error message */
+.error-message {
+  padding: 13px 16px;
+  margin-bottom: 22px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Loading message */
+.loading-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+  color: #777b91;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Large screens */
+@media (min-width: 1600px) {
+  .page-content {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+}
+
+/* Tablets and smaller laptops */
+@media (max-width: 1200px) {
+  .page-content {
+    padding: 26px 24px 35px;
+  }
+}
+
+/* Mobile and tablet layout */
 @media (max-width: 768px) {
   .main-content {
     margin-left: 0;
+    width: 100%;
+    min-height: 100vh;
     padding-top: 76px;
   }
 
-  .sidebar {
-    position: static;
-    width: 100%;
-    height: auto;
-    border-right: none;
+  .page-content {
+    padding: 22px 18px 30px;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .page-content {
+    padding: 17px 13px 25px;
   }
 
+  .error-message {
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
   .page-content {
-    padding: 16px;
+    animation: none;
   }
 }

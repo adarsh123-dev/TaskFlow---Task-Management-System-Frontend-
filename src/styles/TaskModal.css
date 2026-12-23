@@ -1,123 +1,370 @@
 
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(20, 24, 40, 0.5);
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  z-index: 1000;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(5px);
+  animation: modalOverlayIn 0.2s ease;
 }
+
+/* =========================================
+   TASK MODAL
+========================================= */
 
 .task-modal {
   width: 100%;
-  max-width: 500px;
+  max-width: 540px;
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--surface);
+  padding: 28px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(226, 232, 240, 0.8);
   border-radius: 18px;
-  padding: 26px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+  animation: modalSlideIn 0.25s ease;
 }
+
+.task-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-modal::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* =========================================
+   MODAL HEADER
+========================================= */
 
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  gap: 16px;
+  padding-bottom: 21px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.modal-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
 }
 
 .modal-header h2 {
-  font-size: 22px;
+  margin-bottom: 5px;
   color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.modal-heading p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .modal-close {
   display: grid;
   place-items: center;
-  padding: 7px;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: none;
-  border-radius: 8px;
-  background: var(--background);
+  border-radius: 9px;
+  background: var(--background, #f1f5f9);
   color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
 }
+
+.modal-close:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+/* =========================================
+   TASK FORM
+========================================= */
 
 .task-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 19px;
 }
 
-.task-form label {
+.modal-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
+  gap: 9px;
+  min-width: 0;
 }
+
+.modal-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.modal-field label svg {
+  color: var(--primary);
+}
+
+.required-mark {
+  color: var(--danger);
+}
+
+/* =========================================
+   FORM INPUTS
+========================================= */
 
 .task-form input,
 .task-form textarea,
 .task-form select {
   width: 100%;
-  padding: 12px;
+  min-width: 0;
+  padding: 12px 13px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--surface);
   color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
   outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task-form input::placeholder,
+.task-form textarea::placeholder {
+  color: #94a3b8;
 }
 
 .task-form input:focus,
 .task-form textarea:focus,
 .task-form select:focus {
   border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.11);
 }
 
 .task-form textarea {
+  min-height: 100px;
   resize: vertical;
+  line-height: 1.6;
 }
+
+.task-form select {
+  cursor: pointer;
+}
+
+.task-form input[type="date"] {
+  cursor: pointer;
+}
+
+/* =========================================
+   FIELD HINTS
+========================================= */
+
+.field-hint {
+  align-self: flex-end;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* =========================================
+   PRIORITY AND STATUS ROW
+========================================= */
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
 }
+
+/* =========================================
+   FORM ERROR
+========================================= */
+
+.modal-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 13px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.modal-error svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MODAL ACTIONS
+========================================= */
 
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 11px;
+  padding-top: 19px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
 }
 
 .cancel-btn,
 .save-btn {
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  padding: 11px 19px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .cancel-btn {
-  background: var(--surface);
   border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--text-primary);
 }
 
+.cancel-btn:hover {
+  background: var(--background, #f1f5f9);
+}
+
 .save-btn {
-  background: var(--primary);
-  color: white;
   border: none;
+  background: linear-gradient(135deg, #7168e8, #554bc8);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(99, 91, 219, 0.18);
 }
 
 .save-btn:hover {
-  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 15px rgba(99, 91, 219, 0.25);
 }
 
-@media (max-width: 480px) {
+.cancel-btn:focus-visible,
+.save-btn:focus-visible,
+.modal-close:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes modalOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 520px) {
+  .modal-overlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .task-modal {
+    max-height: 94vh;
+    padding: 21px 18px;
+    border-radius: 15px;
+  }
+
+  .modal-header h2 {
+    font-size: 18px;
+  }
+
+  .modal-heading p {
+    font-size: 11px;
+  }
+
   .form-row {
     grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-btn,
+  .save-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .task-modal {
+    animation: none;
+  }
+
+  .modal-close,
+  .cancel-btn,
+  .save-btn {
+    transition: none;
   }
 }
