@@ -1,0 +1,40 @@
+
+.app-layout {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.main-content {
+  margin-left: 255px;
+  min-height: 100vh;
+}
+
+.page-content {
+  padding: 30px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+  .page-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding-top: 76px;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: none;
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+}
