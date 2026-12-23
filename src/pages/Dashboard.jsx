@@ -1,4 +1,6 @@
 
+import { useEffect, useState } from 'react';
+
 import {
   ListTodo,
   Clock,
@@ -7,7 +9,9 @@ import {
   Plus,
   AlertTriangle,
   Flame,
-  CalendarDays
+  CalendarDays,
+  Quote,
+  Sparkles
 } from 'lucide-react';
 
 import {
@@ -18,9 +22,48 @@ import {
   ResponsiveContainer
 } from 'recharts';
 
+import { getDailyQuote } from '../services/quoteService';
+
 import '../styles/Dashboard.css';
 
 function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
+  const [dailyQuote, setDailyQuote] = useState(null);
+  const [quoteLoading, setQuoteLoading] = useState(true);
+  const [quoteError, setQuoteError] = useState('');
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchQuote = async () => {
+      try {
+        setQuoteLoading(true);
+        setQuoteError('');
+
+        const quote = await getDailyQuote();
+
+        if (isMounted) {
+          setDailyQuote(quote);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setQuoteError(
+            error.message || 'Unable to load the daily quote.'
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setQuoteLoading(false);
+        }
+      }
+    };
+
+    fetchQuote();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const today = new Date().toLocaleDateString('en-CA');
 
   const total = tasks.length;
@@ -134,6 +177,60 @@ function Dashboard({ tasks = [], onNavigate, onCreateTask }) {
           New Task
         </button>
       </div>
+
+      {/* Quote of the Day */}
+      <section className="dashboard-panel quote-card">
+        <div className="quote-card-heading">
+          <div className="quote-title">
+            <div className="quote-icon">
+              <Quote size={22} />
+            </div>
+
+            <div>
+              <h3>Quote of the Day</h3>
+              <p>A little inspiration for your day</p>
+            </div>
+          </div>
+
+          <Sparkles className="quote-sparkle" size={22} />
+        </div>
+
+        {quoteLoading ? (
+          <div className="quote-loading">
+            <Loader size={20} className="quote-spinner" />
+            <span>Loading today's inspiration...</span>
+          </div>
+        ) : quoteError ? (
+          <div className="quote-error">
+            <p>{quoteError}</p>
+          </div>
+        ) : dailyQuote ? (
+          <div className="quote-content">
+            <blockquote>
+              "{dailyQuote.quote}"
+            </blockquote>
+
+            <div className="quote-author">
+              <strong>— {dailyQuote.author}</strong>
+
+              {dailyQuote.category && (
+                <span className="quote-category">
+                  {dailyQuote.category}
+                </span>
+              )}
+            </div>
+
+            <a
+              className="quote-attribution"
+              href={dailyQuote.url || 'https://quotely.lol'}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Powered by Quotely
+            </a>
+          </div>
+        ) : null}
+      </section>
 
       {/* Statistics */}
       <div className="dashboard-stats">

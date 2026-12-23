@@ -431,3 +431,160 @@
     transition: none;
   }
 }
+
+/* ==============================
+   QUOTE OF THE DAY
+============================== */
+
+.quote-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #f4f2ff 100%);
+  border: 1px solid #e5e1ff;
+  margin-bottom: 24px;
+}
+
+.quote-card::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -65px;
+  bottom: -90px;
+  border-radius: 50%;
+  background: rgba(99, 91, 219, 0.06);
+  pointer-events: none;
+}
+
+.quote-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.quote-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.quote-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: #635bdb;
+  background: #eae8ff;
+}
+
+.quote-title h3 {
+  margin: 0 0 4px;
+  color: #25233a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.quote-title p {
+  margin: 0;
+  color: #85839a;
+  font-size: 13px;
+}
+
+.quote-sparkle {
+  color: #8b83e8;
+}
+
+.quote-content {
+  position: relative;
+  z-index: 1;
+}
+
+.quote-content blockquote {
+  margin: 0 0 20px;
+  max-width: 900px;
+  color: #34314f;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: -0.3px;
+}
+
+.quote-author {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #635bdb;
+  font-size: 14px;
+}
+
+.quote-category {
+  padding: 5px 11px;
+  border-radius: 20px;
+  color: #635bdb;
+  background: #eae8ff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.quote-attribution {
+  display: inline-block;
+  margin-top: 18px;
+  color: #77738f;
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.quote-attribution:hover {
+  color: #635bdb;
+  text-decoration: underline;
+}
+
+.quote-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0;
+  color: #77738f;
+  font-size: 14px;
+}
+
+.quote-spinner {
+  animation: quoteSpin 1s linear infinite;
+}
+
+@keyframes quoteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.quote-error {
+  padding: 12px 0;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .quote-card {
+    padding: 20px;
+  }
+
+  .quote-content blockquote {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .quote-title h3 {
+    font-size: 15px;
+  }
+
+  .quote-title p {
+    font-size: 12px;
+  }
+}
