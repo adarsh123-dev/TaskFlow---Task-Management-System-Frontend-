@@ -1,31 +1,57 @@
 
-/* Main application layout */
+/* =========================================
+   MAIN APPLICATION LAYOUT
+========================================= */
+
 .app-layout {
-  min-height: 100vh;
   width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: #f7f8fc;
+  overflow-x: clip;
 }
 
-/* Main content area */
+/* =========================================
+   MAIN CONTENT AREA
+========================================= */
+
 .main-content {
-  margin-left: 255px;
-  min-height: 100vh;
-  width: calc(100% - 255px);
   display: flex;
   flex-direction: column;
+  width: calc(100% - 255px);
+  max-width: calc(100% - 255px);
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: 255px;
 }
 
-/* Page content */
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
 .page-content {
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 32px 36px 45px;
   flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 32px 36px 45px;
   animation: pageFadeIn 0.3s ease;
 }
 
-/* Page transition */
+/* Inner page container */
+
+.page-content-inner {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* =========================================
+   PAGE TRANSITION
+========================================= */
+
 @keyframes pageFadeIn {
   from {
     opacity: 0;
@@ -38,8 +64,13 @@
   }
 }
 
-/* Error message */
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
 .error-message {
+  width: 100%;
+  min-width: 0;
   padding: 13px 16px;
   margin-bottom: 22px;
   border: 1px solid #fecaca;
@@ -48,20 +79,30 @@
   color: #dc2626;
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-/* Loading message */
+/* =========================================
+   LOADING MESSAGE
+========================================= */
+
 .loading-message {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 250px;
+  padding: 20px;
   color: #777b91;
   font-size: 15px;
   font-weight: 500;
+  text-align: center;
 }
 
-/* Large screens */
+/* =========================================
+   LARGE SCREENS
+========================================= */
+
 @media (min-width: 1600px) {
   .page-content {
     padding-left: 45px;
@@ -69,29 +110,51 @@
   }
 }
 
-/* Tablets and smaller laptops */
+/* =========================================
+   TABLETS AND SMALLER LAPTOPS
+========================================= */
+
 @media (max-width: 1200px) {
   .page-content {
     padding: 26px 24px 35px;
   }
 }
 
-/* Mobile and tablet layout */
+/* =========================================
+   MOBILE AND TABLET
+========================================= */
+
 @media (max-width: 768px) {
   .main-content {
-    margin-left: 0;
     width: 100%;
+    max-width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
+    margin-left: 0;
     padding-top: 76px;
   }
 
   .page-content {
+    width: 100%;
+    min-width: 0;
     padding: 22px 18px 30px;
+  }
+
+  .page-content-inner {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
-/* Small mobile screens */
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
 @media (max-width: 480px) {
+  .main-content {
+    padding-top: 70px;
+  }
+
   .page-content {
     padding: 17px 13px 25px;
   }
@@ -100,9 +163,28 @@
     padding: 11px 13px;
     font-size: 13px;
   }
+
+  .loading-message {
+    min-height: 200px;
+    font-size: 14px;
+  }
 }
 
-/* Accessibility */
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .page-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .page-content {
     animation: none;

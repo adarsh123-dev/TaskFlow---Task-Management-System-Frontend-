@@ -1,31 +1,43 @@
 
+/* =================================
+   DESKTOP SIDEBAR
+================================= */
+
 .sidebar {
   position: fixed;
   top: 0;
   left: 0;
   bottom: 0;
   width: 255px;
-  background: #ffffff;
-  border-right: 1px solid #e9eaf2;
   display: flex;
   flex-direction: column;
   padding: 26px 17px 20px;
-  z-index: 100;
+  background: #ffffff;
+  border-right: 1px solid #e9eaf2;
   box-shadow: 4px 0 20px rgba(30, 35, 90, 0.025);
+  z-index: 1000;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: transform 0.3s ease;
 }
 
-/* Brand */
+/* =================================
+   SIDEBAR BRAND
+================================= */
+
 .sidebar-brand {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 0 8px;
   margin-bottom: 48px;
+  flex-shrink: 0;
 }
 
 .brand-icon {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,18 +64,21 @@
   color: #999caf;
 }
 
-/* Navigation sections */
+/* =================================
+   NAVIGATION SECTIONS
+================================= */
+
 .sidebar-section {
   margin-bottom: 30px;
 }
 
 .sidebar-heading {
+  padding: 0 14px;
+  margin-bottom: 13px;
   font-size: 10px;
   font-weight: 800;
   color: #a1a4b5;
   letter-spacing: 1.3px;
-  padding: 0 14px;
-  margin-bottom: 13px;
 }
 
 .sidebar-nav {
@@ -72,7 +87,10 @@
   gap: 6px;
 }
 
-/* Navigation links */
+/* =================================
+   NAVIGATION LINKS
+================================= */
+
 .sidebar-link {
   position: relative;
   display: flex;
@@ -88,10 +106,7 @@
   font-weight: 550;
   text-align: left;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sidebar-link svg {
@@ -115,17 +130,20 @@
 }
 
 .active-indicator {
+  position: absolute;
+  top: 50%;
+  right: 0;
   width: 4px;
   height: 22px;
-  position: absolute;
-  right: 0;
-  top: 50%;
   transform: translateY(-50%);
   background: #635bdb;
   border-radius: 5px 0 0 5px;
 }
 
-/* User profile footer */
+/* =================================
+   USER PROFILE FOOTER
+================================= */
+
 .sidebar-footer {
   display: flex;
   align-items: center;
@@ -133,6 +151,7 @@
   margin-top: auto;
   padding: 17px 4px 0;
   border-top: 1px solid #eeeef4;
+  flex-shrink: 0;
 }
 
 .sidebar-avatar {
@@ -158,10 +177,10 @@
 }
 
 .sidebar-profile strong {
+  overflow: hidden;
+  color: #292a40;
   font-size: 13px;
   font-weight: 700;
-  color: #292a40;
-  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -175,11 +194,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 9px;
   border: none;
+  border-radius: 9px;
   background: transparent;
   color: #9295a8;
-  padding: 9px;
-  border-radius: 9px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -189,55 +208,176 @@
   background: #fff0f1;
 }
 
-/* Keyboard accessibility */
+/* =================================
+   MOBILE HEADER
+================================= */
+
+.mobile-sidebar-header {
+  display: none;
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* =================================
+   KEYBOARD ACCESSIBILITY
+================================= */
+
 .sidebar-link:focus-visible,
-.sidebar-logout:focus-visible {
+.sidebar-logout:focus-visible,
+.mobile-menu-button:focus-visible {
   outline: 2px solid #635bdb;
   outline-offset: 3px;
 }
 
-/* Responsive */
+/* =================================
+   TABLET AND MOBILE
+================================= */
+
 @media (max-width: 768px) {
+
+  /* Mobile top header */
+
+  .mobile-sidebar-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9eaf2;
+    z-index: 900;
+  }
+
+  .mobile-menu-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #e9eaf2;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #5148c7;
+    cursor: pointer;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #5148c7;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  /* Slide-out sidebar */
+
   .sidebar {
-    width: 220px;
-    padding-left: 13px;
-    padding-right: 13px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(280px, 85vw);
+    padding: 25px 17px 20px;
+    transform: translateX(-100%);
+    box-shadow: none;
+    z-index: 1100;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 8px 0 30px rgba(30, 35, 90, 0.15);
+  }
+
+  /* Background overlay */
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 24, 40, 0.45);
+    z-index: 1050;
   }
 }
 
+/* =================================
+   SMALL MOBILE
+================================= */
+
 @media (max-width: 480px) {
+
+  .mobile-sidebar-header {
+    height: 70px;
+    padding: 0 14px;
+  }
+
+  .mobile-menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mobile-brand {
+    font-size: 19px;
+  }
+
   .sidebar {
-    width: 72px;
-    padding: 22px 10px;
-    align-items: center;
+    width: min(280px, 85vw);
+    padding: 22px 17px 18px;
   }
 
   .sidebar-brand {
-    padding: 0;
-    margin-bottom: 40px;
-  }
-
-  .sidebar-brand h2,
-  .sidebar-brand span,
-  .sidebar-heading,
-  .sidebar-link span:not(.active-indicator),
-  .sidebar-profile,
-  .sidebar-logout {
-    display: none;
-  }
-
-  .sidebar-section,
-  .sidebar-nav {
-    width: 100%;
+    margin-bottom: 35px;
   }
 
   .sidebar-link {
-    justify-content: center;
-    padding: 13px 8px;
+    padding: 13px 14px;
+  }
+}
+
+/* =================================
+   EXTRA SMALL MOBILE
+================================= */
+
+@media (max-width: 360px) {
+
+  .mobile-sidebar-header {
+    padding: 0 12px;
   }
 
-  .sidebar-footer {
-    justify-content: center;
-    padding-top: 15px;
+  .mobile-brand {
+    font-size: 18px;
+  }
+
+  .sidebar {
+    width: 85vw;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-link,
+  .sidebar-link svg,
+  .sidebar-logout {
+    transition: none;
   }
 }

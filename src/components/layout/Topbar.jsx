@@ -6,12 +6,16 @@ import '../../styles/Topbar.css';
 function Topbar({ title, subtitle, onSearch, onCreateTask }) {
   return (
     <header className="topbar">
+
+      {/* Page title */}
       <div className="topbar-title">
         <h1>{title}</h1>
-        <p>{subtitle}</p>
+        {subtitle && <p>{subtitle}</p>}
       </div>
 
+      {/* Topbar actions */}
       <div className="topbar-actions">
+
         {/* Search */}
         <div className="topbar-search">
           <Search size={18} aria-hidden="true" />
@@ -20,7 +24,7 @@ function Topbar({ title, subtitle, onSearch, onCreateTask }) {
             type="search"
             placeholder="Search tasks..."
             aria-label="Search tasks"
-            onChange={(event) => onSearch(event.target.value)}
+            onChange={(event) => onSearch?.(event.target.value)}
           />
         </div>
 
@@ -32,7 +36,7 @@ function Topbar({ title, subtitle, onSearch, onCreateTask }) {
           title="Notifications coming soon"
           disabled
         >
-          <Bell size={20} />
+          <Bell size={20} aria-hidden="true" />
         </button>
 
         {/* Create task */}
@@ -41,9 +45,10 @@ function Topbar({ title, subtitle, onSearch, onCreateTask }) {
           className="topbar-create"
           onClick={onCreateTask}
         >
-          <Plus size={19} />
+          <Plus size={19} aria-hidden="true" />
           <span>New Task</span>
         </button>
+
       </div>
     </header>
   );

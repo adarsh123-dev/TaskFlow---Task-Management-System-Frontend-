@@ -33,7 +33,9 @@ function AppLayout({
         />
 
         <main className="page-content">
-          {children}
+          <div className="page-content-inner">
+            {children}
+          </div>
         </main>
 
       </div>

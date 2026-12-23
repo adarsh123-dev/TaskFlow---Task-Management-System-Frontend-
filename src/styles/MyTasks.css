@@ -4,6 +4,8 @@
 ========================================= */
 
 .my-tasks-page {
+  width: 100%;
+  min-width: 0;
   padding: 8px 0 30px;
   animation: fadeIn 0.35s ease;
 }
@@ -57,12 +59,14 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
+  min-width: 0;
 }
 
 .task-control-group {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  min-width: 0;
 }
 
 .task-control-group label {
@@ -76,10 +80,12 @@
 
 .task-control-group label svg {
   color: var(--primary);
+  flex-shrink: 0;
 }
 
 .task-control-group select {
   min-width: 200px;
+  max-width: 100%;
   padding: 11px 36px 11px 13px;
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -109,6 +115,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  width: 100%;
+  min-width: 0;
 }
 
 /* =========================================
@@ -141,6 +149,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 19px;
+  min-width: 0;
 }
 
 /* =========================================
@@ -181,6 +190,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .edit-task-btn,
@@ -190,6 +200,7 @@
   justify-content: center;
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
   border: none;
   border-radius: 9px;
   cursor: pointer;
@@ -243,7 +254,6 @@
   line-height: 1.65;
   margin-bottom: 18px;
   overflow-wrap: anywhere;
-
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -258,6 +268,7 @@
   font-size: 12px;
   margin-top: auto;
   margin-bottom: 17px;
+  overflow-wrap: anywhere;
 }
 
 .task-date svg {
@@ -276,6 +287,7 @@
   gap: 12px;
   border-top: 1px solid var(--border);
   padding-top: 15px;
+  min-width: 0;
 }
 
 .task-status-section label {
@@ -286,6 +298,7 @@
 
 .status-select {
   max-width: 160px;
+  min-width: 0;
   padding: 8px 30px 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -363,7 +376,7 @@
 }
 
 /* =========================================
-   RESPONSIVE DESIGN
+   TABLET RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 1100px) {
@@ -372,18 +385,38 @@
   }
 }
 
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
 @media (max-width: 700px) {
+  .my-tasks-page {
+    padding-top: 5px;
+  }
+
   .tasks-header {
     align-items: flex-start;
+    margin-bottom: 20px;
   }
 
   .tasks-header h2 {
     font-size: 23px;
   }
 
+  .tasks-header p {
+    font-size: 12px;
+  }
+
   .task-controls {
     align-items: stretch;
     flex-direction: column;
+    gap: 14px;
+    padding: 15px;
+    margin: 17px 0 20px;
+  }
+
+  .task-control-group {
+    width: 100%;
   }
 
   .task-control-group select {
@@ -392,13 +425,19 @@
   }
 }
 
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
 @media (max-width: 520px) {
   .tasks-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
   }
 
   .task-card {
-    padding: 18px;
+    min-height: 230px;
+    padding: 17px;
   }
 
   .tasks-header {
@@ -406,18 +445,80 @@
     gap: 12px;
   }
 
+  .tasks-header h2 {
+    font-size: 21px;
+  }
+
   .task-count {
     align-self: flex-start;
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .task-card-top {
+    margin-bottom: 15px;
+  }
+
+  .task-title {
+    font-size: 16px;
   }
 
   .task-status-section {
     align-items: flex-start;
     flex-direction: column;
+    gap: 10px;
   }
 
   .status-select {
     max-width: 100%;
     width: 100%;
+    padding: 10px;
+  }
+
+  .empty-tasks {
+    min-height: 240px;
+    padding: 30px 15px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .task-card {
+    padding: 14px;
+  }
+
+  .task-card-top {
+    gap: 7px;
+  }
+
+  .priority-badge {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .task-actions {
+    gap: 6px;
+  }
+
+  .edit-task-btn,
+  .delete-task-btn {
+    width: 31px;
+    height: 31px;
+  }
+
+  .task-title {
+    font-size: 15px;
+  }
+
+  .task-description {
+    font-size: 12px;
+  }
+
+  .task-controls {
+    padding: 12px;
   }
 }
 

@@ -60,13 +60,12 @@ function Register({ onLogin, onRegister }) {
 
   return (
     <div className="auth-page">
-
       <div className="auth-card">
 
         {/* Brand */}
         <div className="auth-brand">
           <div className="auth-brand-icon">
-            <ListTodo size={27} />
+            <ListTodo size={27} aria-hidden="true" />
           </div>
 
           <span>TaskFlow</span>
@@ -88,7 +87,7 @@ function Register({ onLogin, onRegister }) {
             </label>
 
             <div className="auth-input">
-              <User size={18} />
+              <User size={18} aria-hidden="true" />
 
               <input
                 id="name"
@@ -110,7 +109,7 @@ function Register({ onLogin, onRegister }) {
             </label>
 
             <div className="auth-input">
-              <Mail size={18} />
+              <Mail size={18} aria-hidden="true" />
 
               <input
                 id="email"
@@ -132,7 +131,7 @@ function Register({ onLogin, onRegister }) {
             </label>
 
             <div className="auth-input">
-              <Lock size={18} />
+              <Lock size={18} aria-hidden="true" />
 
               <input
                 id="password"
@@ -148,14 +147,15 @@ function Register({ onLogin, onRegister }) {
               <button
                 type="button"
                 className="password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() => setShowPassword(current => !current)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 disabled={loading}
               >
-                {showPassword
-                  ? <EyeOff size={18} />
-                  : <Eye size={18} />
-                }
+                {showPassword ? (
+                  <EyeOff size={18} aria-hidden="true" />
+                ) : (
+                  <Eye size={18} aria-hidden="true" />
+                )}
               </button>
             </div>
 
@@ -182,7 +182,7 @@ function Register({ onLogin, onRegister }) {
             ) : (
               <>
                 Create Account
-                <ArrowRight size={18} />
+                <ArrowRight size={18} aria-hidden="true" />
               </>
             )}
           </button>
@@ -195,7 +195,7 @@ function Register({ onLogin, onRegister }) {
 
           <button
             type="button"
-            onClick={onRegister}
+            onClick={onLogin}
             disabled={loading}
           >
             Login
@@ -208,7 +208,6 @@ function Register({ onLogin, onRegister }) {
         </div>
 
       </div>
-
     </div>
   );
 }

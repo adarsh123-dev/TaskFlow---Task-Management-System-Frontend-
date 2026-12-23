@@ -1,46 +1,64 @@
 
-/* Topbar */
+/* =========================================
+   TOPBAR
+========================================= */
+
 .topbar {
-  min-height: 88px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  width: 100%;
+  min-height: 88px;
   padding: 18px 36px;
   background: #ffffff;
   border-bottom: 1px solid #eeeef4;
-  position: sticky;
-  top: 0;
-  z-index: 50;
 }
 
-/* Page title */
+/* =========================================
+   PAGE TITLE
+========================================= */
+
 .topbar-title {
+  flex: 1;
   min-width: 0;
 }
 
 .topbar-title h1 {
+  color: #25263d;
   font-size: 24px;
   font-weight: 750;
   letter-spacing: -0.8px;
-  color: #25263d;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .topbar-title p {
   margin-top: 5px;
-  font-size: 13px;
   color: #9295a8;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-/* Topbar actions */
+/* =========================================
+   TOPBAR ACTIONS
+========================================= */
+
 .topbar-actions {
   display: flex;
   align-items: center;
   gap: 13px;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
-/* Search field */
+/* =========================================
+   SEARCH FIELD
+========================================= */
+
 .topbar-search {
   display: flex;
   align-items: center;
@@ -60,6 +78,10 @@
   box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.09);
 }
 
+.topbar-search svg {
+  flex-shrink: 0;
+}
+
 .topbar-search input {
   width: 170px;
   min-width: 0;
@@ -67,6 +89,7 @@
   outline: none;
   background: transparent;
   color: #292a40;
+  font-family: inherit;
   font-size: 13px;
 }
 
@@ -74,13 +97,16 @@
   color: #a1a4b5;
 }
 
-/* Notification button */
+/* =========================================
+   NOTIFICATION BUTTON
+========================================= */
+
 .topbar-notification {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
   background: #ffffff;
   border: 1px solid #ededf4;
   border-radius: 11px;
@@ -93,12 +119,17 @@
   opacity: 0.65;
 }
 
-/* Create task button */
+/* =========================================
+   CREATE TASK BUTTON
+========================================= */
+
 .topbar-create {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   gap: 8px;
+  min-height: 42px;
   padding: 12px 19px;
   background: linear-gradient(135deg, #7168ed, #5b52d5);
   color: #ffffff;
@@ -127,32 +158,50 @@
   outline-offset: 3px;
 }
 
-/* Tablet */
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 1000px) {
   .topbar {
+    gap: 16px;
     padding: 18px 24px;
   }
 
   .topbar-search {
-    min-width: 180px;
+    min-width: 160px;
   }
 
   .topbar-search input {
-    width: 130px;
+    width: 120px;
   }
 }
 
-/* Mobile */
+/* =========================================
+   MOBILE AND TABLET
+========================================= */
+
 @media (max-width: 768px) {
   .topbar {
-    min-height: 76px;
-    padding: 14px 18px;
-    flex-wrap: wrap;
-    gap: 14px;
+    position: relative;
+    top: auto;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+    min-height: auto;
+    padding: 18px 18px 16px;
+  }
+
+  .topbar-title {
+    width: 100%;
   }
 
   .topbar-title h1 {
     font-size: 21px;
+  }
+
+  .topbar-title p {
+    font-size: 12px;
   }
 
   .topbar-actions {
@@ -163,10 +212,12 @@
   .topbar-search {
     flex: 1;
     min-width: 0;
+    padding: 11px 12px;
   }
 
   .topbar-search input {
     width: 100%;
+    font-size: 14px;
   }
 
   .topbar-create {
@@ -174,21 +225,80 @@
   }
 }
 
-/* Small mobile */
-@media (max-width: 400px) {
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
   .topbar {
-    padding: 13px;
+    gap: 13px;
+    padding: 16px 13px 14px;
   }
 
   .topbar-title h1 {
     font-size: 19px;
   }
 
-  .topbar-create {
-    padding: 11px;
+  .topbar-title p {
+    font-size: 11px;
   }
 
-  .topbar-create span {
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .topbar-search {
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .topbar-search input {
+    font-size: 14px;
+  }
+
+  .topbar-notification {
+    width: 39px;
+    height: 39px;
+  }
+
+  .topbar-create {
+    min-height: 40px;
+    gap: 5px;
+    padding: 10px 11px;
     font-size: 12px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .topbar {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .topbar-search {
+    padding: 9px 8px;
+  }
+
+  .topbar-create {
+    padding: 9px 8px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar-search,
+  .topbar-create {
+    transition: none;
   }
 }

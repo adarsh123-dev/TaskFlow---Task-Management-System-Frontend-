@@ -11,8 +11,10 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overflow-y: auto;
   background: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   animation: modalOverlayIn 0.2s ease;
 }
 
@@ -23,8 +25,13 @@
 .task-modal {
   width: 100%;
   max-width: 540px;
-  max-height: 90vh;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  min-width: 0;
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 28px;
   background: var(--surface, #ffffff);
   border: 1px solid rgba(226, 232, 240, 0.8);
@@ -50,7 +57,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   padding-bottom: 21px;
   margin-bottom: 23px;
   border-bottom: 1px solid var(--border);
@@ -81,6 +88,7 @@
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
 }
 
 .modal-heading p {
@@ -93,8 +101,8 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: none;
   border-radius: 9px;
@@ -117,6 +125,7 @@
   display: flex;
   flex-direction: column;
   gap: 19px;
+  min-width: 0;
 }
 
 .modal-field {
@@ -136,6 +145,7 @@
 }
 
 .modal-field label svg {
+  flex-shrink: 0;
   color: var(--primary);
 }
 
@@ -150,15 +160,17 @@
 .task-form input,
 .task-form textarea,
 .task-form select {
+  display: block;
   width: 100%;
   min-width: 0;
+  min-height: 44px;
   padding: 12px 13px;
   border: 1px solid var(--border);
   border-radius: 9px;
   background: var(--surface);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -187,6 +199,8 @@
 
 .task-form input[type="date"] {
   cursor: pointer;
+  appearance: auto;
+  -webkit-appearance: auto;
 }
 
 /* =========================================
@@ -207,6 +221,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px;
+  min-width: 0;
 }
 
 /* =========================================
@@ -215,7 +230,7 @@
 
 .modal-error {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
   padding: 11px 13px;
   border: 1px solid #fecaca;
@@ -224,6 +239,7 @@
   color: #dc2626;
   font-size: 12px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .modal-error svg {
@@ -249,6 +265,7 @@
   align-items: center;
   justify-content: center;
   min-width: 110px;
+  min-height: 44px;
   padding: 11px 19px;
   border-radius: 9px;
   font-family: inherit;
@@ -314,19 +331,53 @@
 }
 
 /* =========================================
-   RESPONSIVE DESIGN
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 16px;
+  }
+
+  .task-modal {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+/* =========================================
+   MOBILE
 ========================================= */
 
 @media (max-width: 520px) {
   .modal-overlay {
-    align-items: center;
+    align-items: flex-start;
     padding: 12px;
   }
 
   .task-modal {
-    max-height: 94vh;
-    padding: 21px 18px;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    margin: auto 0;
+    padding: 20px 17px;
     border-radius: 15px;
+  }
+
+  .modal-header {
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+
+  .modal-heading {
+    gap: 10px;
+  }
+
+  .modal-heading-icon {
+    width: 39px;
+    height: 39px;
   }
 
   .modal-header h2 {
@@ -339,16 +390,60 @@
 
   .form-row {
     grid-template-columns: 1fr;
-    gap: 19px;
+    gap: 17px;
+  }
+
+  .task-form {
+    gap: 17px;
+  }
+
+  .task-form input,
+  .task-form textarea,
+  .task-form select {
+    font-size: 16px;
   }
 
   .modal-actions {
     flex-direction: column-reverse;
+    gap: 9px;
+    padding-top: 15px;
   }
 
   .cancel-btn,
   .save-btn {
     width: 100%;
+    min-height: 46px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .modal-overlay {
+    padding: 8px;
+  }
+
+  .task-modal {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 17px 13px;
+    border-radius: 12px;
+  }
+
+  .modal-heading-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .modal-header h2 {
+    font-size: 16px;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
   }
 }
 
